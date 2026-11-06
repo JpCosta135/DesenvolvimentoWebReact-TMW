@@ -1,0 +1,308 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  background-color: #020617; /* Azul meia-noite, quase preto */
+  color: #ffffff;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+.navbar {
+  background-color: #070C19; /* Azul bem escuro e profundo */
+  padding: 20px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.6);
+  margin-bottom: 30px;
+}
+.navbar-left,
+.navbar-center,
+.navbar-right {
+  flex: 1;
+  display: flex;
+}
+.navbar-left {
+  justify-content: flex-start;
+}
+.navbar-center {
+  justify-content: center;
+}
+.navbar-right {
+  justify-content: flex-end;
+}
+.navbar a {
+  color: #64748B; /* Cinza azulado mais fechado */
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1.2rem;
+  transition: color 0.3s;
+}
+.navbar-center a:hover,
+.navbar-right a:hover {
+  color: #2563EB; /* Azul royal no hover */
+}
+.navbar-left a {
+  color: #2563EB; /* Azul royal (Logo) */
+  font-size: 1.5rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+@media (max-width: 600px) {
+  .navbar {
+    flex-direction: column;
+    gap: 15px;
+    padding: 15px;
+  }
+}
+
+/* ================= TÍTULOS DAS PÁGINAS ================= */
+.home-title,
+.Busca h1,
+.favorites-container h1 {
+  text-align: center;
+  font-size: 2rem;
+  margin-top: 0px;
+  margin-bottom: 30px;
+  color: #2563EB;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+/* ================= GRID E CARDS ================= */
+.movies-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  padding: 0 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.movie-card {
+  background-color: #0F172A; /* Fundo do card mais escuro */
+  border-radius: 8px;
+  overflow: hidden;
+  text-decoration: none;
+  color: white;
+  transition: transform 0.2s, box-shadow 0.2s;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.movie-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 15px rgba(29, 78, 216, 0.3);
+}
+.movie-card img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+}
+.movie-card h3 {
+  font-size: 1rem;
+  padding: 15px;
+  text-align: center;
+  margin: 0;
+}
+
+/* ================= BUSCA ================= */
+.search-form {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+.search-form input {
+  padding: 12px;
+  width: 300px;
+  border-radius: 4px;
+  border: 1px solid #1E293B; /* Corrigido aqui */
+  font-size: 1rem;
+  background-color: #0F172A;
+  color: #F8FAFC;
+}
+.search-form input::placeholder {
+  color: #64748B;
+}
+.search-form button {
+  padding: 12px 24px;
+  background-color: #1D4ED8;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.search-form button:hover {
+  background-color: #1E40AF;
+}
+
+/* ================= LAYOUT GERAL ================= */
+.layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.Conteudo-Pagina {
+  flex: 1;
+  background-color: #020617;
+}
+
+/* ================= PÁGINA DE DETALHES ================= */
+.detalhes {
+  max-width: 1100px;
+  margin: 40px auto; /* Centraliza na tela e dá espaço do topo */
+  padding: 0 20px;
+  text-align: left;
+}
+
+/* Barra do topo */
+.top-bar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr; /* Cria a proporção perfeita para centralizar o meio */
+  align-items: center;
+  margin-bottom: 40px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #1E293B; /* Linha divisória sutil */
+}
+
+.back-btn {
+  grid-column: 1; /* Mantém ele na esquerda */
+  justify-self: start;
+
+  /* Visuais iguais ao do botão Favorito */
+  font-family: inherit;
+  color: #64748B;
+  background-color: #1E293B;
+  border: 1px solid #334155;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 1rem; /* Diminuí levemente de 1.2rem para 1rem para ficar do exato mesmo tamanho */
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+  /* Exatamente o mesmo efeito hover do botão Favorito */
+  background-color: #1E293B;
+  border-color: #2563EB;
+  color: #2563EB;
+}
+
+.favorite-btn {
+  grid-column: 2; /* Força o botão a ficar na 2ª coluna (centro exato) */
+  justify-self: center;
+  font-family: inherit;
+  color: #64748B;
+  background-color: #1E293B;
+  border: 1px solid #334155;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.favorite-btn:hover {
+  background-color: #1E293B;
+  border-color: #2563EB;
+  color: #2563EB;
+}
+
+/* Estrutura de colunas */
+.movie-content-split {
+  display: flex;
+  gap: 50px; /* Distância perfeita entre poster e texto */
+  align-items: flex-start;
+}
+
+.left-column {
+  flex-shrink: 0; /* Impede que o poster seja esmagado pelo texto */
+}
+
+.movie-poster img {
+  width: 320px;
+  border-radius: 12px;
+  display: block;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7); /* Sombra mais suave e espalhada */
+}
+
+.right-column {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+/* Textos e Tipografia */
+.movie-title {
+  color: #F8FAFC; /* Branco para destacar do azul global */
+  font-size: 3rem;
+  margin-top: 0;
+  margin-bottom: 20px;
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.movie-info {
+  color: #CBD5E1; /* Cinza azulado claro para boa leitura */
+  font-size: 1.1rem;
+  line-height: 1.6; /* Maior espaçamento entre as linhas da sinopse */
+  display: flex;
+  flex-direction: column;
+  gap: 15px; /* Distância entre os parágrafos */
+}
+
+.movie-info strong {
+  color: #2563EB; /* Azul royal apenas nos destaques (Sinopse, Avaliação) */
+}
+
+/* Estilo para as categorias/gêneros */
+.genres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 5px;
+}
+
+.genre-tag {
+  background-color: #0F172A;
+  color: #94A3B8;
+  padding: 8px 16px;
+  border-radius: 20px; /* Formato de pílula */
+  font-size: 0.9rem;
+  font-weight: bold;
+  border: 1px solid #1E293B;
+}
+
+/* ================= RESPONSIVIDADE (CELULARES) ================= */
+@media (max-width: 768px) {
+  .movie-content-split {
+    flex-direction: column; /* Coloca o texto em baixo da imagem */
+    align-items: center;
+    gap: 30px;
+  }
+
+  .movie-poster img {
+    width: 100%;
+    max-width: 350px;
+  }
+
+  .right-column {
+    align-items: center;
+    text-align: center; /* Centraliza os textos no celular */
+  }
+
+  .movie-title {
+    font-size: 2.2rem;
+  }
+
+  .genres {
+    justify-content: center; /* Centraliza as pílulas de gênero */
+  }
+}
